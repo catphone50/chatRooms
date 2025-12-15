@@ -11,5 +11,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "A simple Proof of Concept chat rooms application built with **HTMX**.\r Users can create, edit, and delete chat rooms without full page reloads.\r The backend is mocked using JavaScript functions that return HTML fragments.",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chat Rooms</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen flex justify-center py-10">
+    <div class="w-full max-w-xl bg-white rounded-xl shadow p-6 space-y-6">
+      <h1 class="text-2xl font-bold text-gray-800">Chat Rooms</h1>
+
+      <form
+        hx-post="/rooms"
+        hx-target="#rooms-list"
+        hx-swap="innerHTML"
+        class="flex gap-2"
+      >
+        <input
+          name="name"
+          placeholder="Room name"
+          required
+          class="flex-1 rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button
+          class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+        >
+          Create
+        </button>
+      </form>
+
+      <section id="rooms-list" hx-get="/rooms" hx-trigger="load"></section>
+    </div>
+  </body>
+</html>
