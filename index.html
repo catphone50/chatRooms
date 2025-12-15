@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HTMX Chat Rooms</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Chat Rooms</h1>
+
+    <section>
+      <h3>Create room</h3>
+      <form
+        hx-post="/rooms/create"
+        hx-target="#rooms-list"
+        hx-swap="innerHTML"
+        hx-on="htmx:beforeRequest: handleCreateRoom(event)"
+      >
+        <input name="name" placeholder="Room name" required />
+        <button>Create</button>
+      </form>
+    </section>
+
+    <section id="rooms-list"></section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
